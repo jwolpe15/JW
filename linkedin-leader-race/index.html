@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leaders vs. Laggards – animated visual</title>
+<style>
+  :root { --leader: #7cc8a0; --laggard: #ef9a9a; --ink: #1a1a1a; --muted: #6b6b6b; --teal: #0b6b74; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; }
+  #stage { width: 1080px; height: 1080px; position: relative; overflow: hidden; background: #fff;
+           font-family: "Open Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .fade { position: absolute; opacity: 0; }
+  .kicker { position: absolute; left: 80px; top: 70px; font-size: 26px; letter-spacing: .08em; color: var(--teal); text-transform: uppercase; font-weight: 600; }
+  .headline { position: absolute; left: 80px; top: 112px; width: 920px; font-size: 52px; line-height: 1.15; font-weight: 800; }
+  .sub { position: absolute; left: 80px; top: 262px; font-size: 28px; color: var(--muted); width: 920px; }
+
+  /* chart */
+  #chart { position: absolute; left: 110px; top: 360px; width: 860px; height: 520px; opacity: 0; }
+  .baseline { position: absolute; left: 0; right: 0; bottom: 60px; height: 2px; background: #cfcfcf; }
+  .group { position: absolute; bottom: 60px; width: 260px; height: 400px; }
+  .bar { position: absolute; bottom: 0; width: 110px; border-radius: 4px 4px 0 0; height: 0; }
+  .bar.l { left: 0; background: var(--leader); }
+  .bar.g { left: 130px; background: var(--laggard); }
+  .val { position: absolute; width: 110px; text-align: center; font-size: 30px; font-weight: 800; opacity: 0; transform: translateY(6px); }
+  .name { position: absolute; bottom: -56px; left: -20px; width: 300px; text-align: center; font-size: 26px; font-weight: 700; }
+  .gap { position: absolute; width: 150px; text-align: center; font-size: 24px; font-weight: 800; color: #1e7a4f; opacity: 0; }
+  .tag { position: absolute; left: 0; top: -48px; font-size: 24px; font-weight: 800; color: var(--teal); opacity: 0; }
+  .legend { position: absolute; top: -48px; right: 0; font-size: 24px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -2px; }
+  .legend .l::before { background: var(--leader); }
+  .legend .g::before { background: var(--laggard); margin-left: 24px; }
+
+  /* closing card */
+  #close { position: absolute; left: 80px; top: 300px; width: 920px; opacity: 0; }
+  #close .kicker { position: relative; left: 0; top: 0; margin-bottom: 28px; }
+  .point { font-size: 36px; line-height: 1.3; margin: 0 0 34px; }
+  .point b { color: var(--teal); }
+  .flag { font-size: 22px; color: var(--muted); margin-top: 30px; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 40px; font-size: 18px; color: var(--muted); line-height: 1.35; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- title -->
+  <div id="title" class="fade">
+    <div class="kicker">Commercial leader study · 2026</div>
+    <div class="headline">Leaders over-index field sales, services and sales support investment</div>
+    <div class="sub">% of companies increasing focus / investment in each channel</div>
+  </div>
+
+  <!-- chart -->
+  <div id="chart">
+    <div class="tag" id="tag">Stronger Leader focus</div>
+    <div class="group" style="left:0">
+      <div class="bar g" data-h="34"></div><div class="bar l" data-h="50"></div>
+      <div class="val" style="left:130px;bottom:0" data-v="34%" data-lag></div>
+      <div class="val" style="left:0" data-v="50%" data-lead></div>
+      <div class="gap" style="left:-20px;top:-64px" data-gap="+16 pts"></div>
+      <div class="name">Direct field</div>
+    </div>
+    <div class="group" style="left:300px">
+      <div class="bar g" data-h="34"></div><div class="bar l" data-h="45"></div>
+      <div class="val" style="left:130px;bottom:0" data-v="34%" data-lag></div>
+      <div class="val" style="left:0" data-v="45%" data-lead></div>
+      <div class="gap" style="left:-20px;top:-64px" data-gap="+11 pts"></div>
+      <div class="name">Services</div>
+    </div>
+    <div class="group" style="left:600px">
+      <div class="bar g" data-h="28"></div><div class="bar l" data-h="36"></div>
+      <div class="val" style="left:130px;bottom:0" data-v="28%" data-lag></div>
+      <div class="val" style="left:0" data-v="36%" data-lead></div>
+      <div class="gap" style="left:-20px;top:-64px" data-gap="+8 pts"></div>
+      <div class="name">Sales support</div>
+    </div>
+    <div class="baseline"></div>
+    <div class="legend"><span class="l">Leaders</span><span class="g">Laggards</span></div>
+  </div>
+
+  <!-- closing -->
+  <div id="close" class="fade">
+    <div class="kicker">The gap keeps growing</div>
+    <p class="point">In 2026, <b>leaders grew 2x faster than the market</b> while spending <b>65% less on sales</b>.</p>
+    <p class="point">Versus 2025, leaders added <b>+1%</b> to growth and cut costs by <b>3.5%</b>. Laggard growth stayed <b>flat</b>.</p>
+    <p class="flag">Bars: share of companies increasing investment in each channel.</p>
+  </div>
+
+  <div class="foot fade" id="foot">Source: Deloitte 2026 Commercial Leader Study, cross-industry (Q25; Leaders n=167–171, Laggards n=160–165). Growth and cost figures are from the post brief; verify against the report before publishing.</div>
+</div>
+
+<script>
+// Timeline (ms). Everything is a pure function of t so the render is deterministic.
+const T = { titleIn: [0, 900], titleOut: [2400, 3000], chartIn: [2900, 3500],
+            lagBar: [3500, 4500], leadBar: [5000, 6400], labels: [6400, 6900], gaps: [7000, 7600],
+            closeIn: [9000, 9700], end: 12500 };
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3); // ease-out cubic
+const p = (t, [a, b]) => ease((t - a) / (b - a));
+const SCALE = 400 / 60; // px per percentage point; 60% = full bar height
+const q = (sel) => document.querySelectorAll(sel);
+
+function setT(t) {
+  const set = (el, prop, val) => (el.style[prop] = val);
+  // title
+  const tIn = p(t, T.titleIn), tOut = p(t, T.titleOut);
+  set(document.getElementById('title'), 'opacity', tIn * (1 - tOut));
+  // chart
+  set(document.getElementById('chart'), 'opacity', p(t, T.chartIn) * (1 - p(t, [8500, 8900])));
+  set(document.getElementById('tag'), 'opacity', p(t, [T.chartIn[1], T.chartIn[1] + 500]));
+  // bars: laggard first, staggered; leader then flies past
+  q('.group').forEach((g, i) => {
+    const lag = g.querySelector('.bar.g'), lead = g.querySelector('.bar.l');
+    const lagT = [T.lagBar[0] + i * 200, T.lagBar[1] + i * 200];
+    const leadT = [T.leadBar[0] + i * 300, T.leadBar[1] + i * 300];
+    const lagH = +lag.dataset.h, leadH = +lead.dataset.h;
+    set(lag, 'height', (lagH * SCALE * p(t, lagT)) + 'px');
+    set(lead, 'height', (leadH * SCALE * p(t, leadT)) + 'px');
+    const lagVal = g.querySelector('[data-lag]'), leadVal = g.querySelector('[data-lead]');
+    set(lagVal, 'bottom', (lagH * SCALE * p(t, lagT) + 8) + 'px');
+    set(lagVal, 'opacity', p(t, [lagT[1], lagT[1] + 300]));
+    set(lagVal, 'transform', `translateY(${(1 - p(t, [lagT[1], lagT[1] + 300])) * 6}px)`);
+    set(leadVal, 'bottom', (leadH * SCALE * p(t, leadT) + 8) + 'px');
+    set(leadVal, 'opacity', p(t, [T.labels[0] + i * 150, T.labels[0] + i * 150 + 400]));
+    const gapEl = g.querySelector('.gap');
+    set(gapEl, 'opacity', p(t, [T.gaps[0] + i * 200, T.gaps[0] + i * 200 + 400]));
+    set(gapEl, 'top', (-64 - (1 - p(t, [T.gaps[0] + i * 200, T.gaps[0] + i * 200 + 400])) * 12) + 'px');
+  });
+  // closing card
+  const cIn = p(t, T.closeIn);
+  set(document.getElementById('close'), 'opacity', cIn * (1 - p(t, [T.end - 1200, T.end - 500])));
+  set(document.getElementById('close'), 'transform', `translateY(${(1 - cIn) * 14}px)`);
+  set(document.getElementById('foot'), 'opacity', p(t, [T.gaps[0], T.gaps[0] + 500]));
+}
+// write the labels once from the data attributes
+document.querySelectorAll('[data-v]').forEach((el) => (el.textContent = el.dataset.v));
+document.querySelectorAll('.gap[data-gap]').forEach((el) => (el.textContent = el.dataset.gap));
+setT(0);
+window.setT = setT;
+window.DURATION = T.end;
+
+// live preview loop (not used by the renderer)
+if (!window.__RENDER__) {
+  const t0 = performance.now();
+  (function loop(now) { setT((now - t0) % T.end); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>
