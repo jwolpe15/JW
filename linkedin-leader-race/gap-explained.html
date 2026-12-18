@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leaders vs. Laggards: what the numbers say</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; }
+  #stage { width: 1080px; height: 1080px; position: relative; overflow: hidden; font-family: "Open Sans", "Segoe UI", Arial, sans-serif; color: #fff;
+           background: radial-gradient(ellipse at 85% 15%, #1d8a92 0%, #0b4f57 42%, #052a30 80%, #021316 100%); }
+  .frame { position: absolute; left: 56px; top: 56px; width: 968px; height: 968px; border: 1px solid rgba(255,255,255,.35); }
+  .beat { position: absolute; inset: 0; opacity: 0; }
+  .kick { position: absolute; left: 90px; top: 92px; font-size: 24px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #bfe6da; }
+  .h { position: absolute; left: 90px; top: 140px; width: 900px; font-size: 66px; line-height: 1.1; font-weight: 800; letter-spacing: -.5px; }
+  .lead { color: #86BC25; }
+  .lag { color: #f4a7a7; }
+  .axis { position: absolute; left: 130px; right: 130px; top: 860px; height: 3px; background: rgba(255,255,255,.45); }
+  .bar { position: absolute; width: 200px; border-radius: 8px 8px 0 0; }
+  .bar.lead { background: #86BC25; }
+  .bar.lag { background: #f4a7a7; }
+  .bar.base { background: rgba(255,255,255,.35); }
+  .val { position: absolute; width: 240px; text-align: center; font-size: 96px; font-weight: 800; line-height: 1; opacity: 0; }
+  .lbl { position: absolute; width: 240px; text-align: center; top: 876px; font-size: 30px; font-weight: 700; color: #d4ece6; }
+  .card { position: absolute; top: 470px; width: 430px; height: 300px; border: 2px solid rgba(255,255,255,.3); border-radius: 10px; padding: 26px 30px; opacity: 0; }
+  .card .cap { font-size: 28px; font-weight: 700; color: #d4ece6; }
+  .card .big { font-size: 104px; white-space: nowrap; font-weight: 800; line-height: 1.05; margin-top: 8px; }
+  .chip { position: absolute; left: 90px; top: 410px; padding: 8px 20px; border-radius: 40px; background: #86BC25; color: #052a30; font-size: 26px; font-weight: 800; letter-spacing: .05em; opacity: 0; }
+  .note { position: absolute; left: 90px; right: 90px; top: 905px; font-size: 26px; line-height: 1.3; color: #d4ece6; }
+  .foot { position: absolute; left: 90px; right: 90px; bottom: 60px; display: flex; justify-content: space-between; align-items: flex-end; font-size: 16px; color: #9fc7c2; }
+  .wm { font-size: 36px; font-weight: 800; letter-spacing: -.5px; color: #fff; }
+  .wm span { color: #86BC25; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="frame"></div>
+
+  <!-- beat 1: growth vs market -->
+  <section class="beat" id="b1">
+    <div class="kick">2026 · Leaders vs. Laggards</div>
+    <div class="h"><span class="lead">Leaders</span> grew 2x faster than the market</div>
+    <div class="axis"></div>
+    <div class="bar base" id="b1m" style="left:300px;top:860px;height:0"></div>
+    <div class="bar lead" id="b1l" style="left:580px;top:860px;height:0"></div>
+    <div class="val" id="b1mv" style="left:284px;top:440px;color:#d4ece6">1x</div>
+    <div class="val lead" id="b1lv" style="left:564px;top:440px">2x</div>
+    <div class="lbl" style="left:284px">Market</div>
+    <div class="lbl lead" style="left:564px">Leaders</div>
+  </section>
+
+  <!-- beat 2: sales spend -->
+  <section class="beat" id="b2">
+    <div class="kick">2026 · Leaders vs. Laggards</div>
+    <div class="h">…while <span class="lead">Leaders</span> spent 65% less on sales</div>
+    <div class="axis"></div>
+    <div class="bar base" id="b2b" style="left:300px;top:860px;height:0"></div>
+    <div class="bar lead" id="b2l" style="left:580px;top:860px;height:0"></div>
+    <div class="val" id="b2bv" style="left:284px;top:440px;color:#d4ece6">100%</div>
+    <div class="val lead" id="b2lv" style="left:564px;top:440px">35%</div>
+    <div class="lbl" style="left:284px">Baseline</div>
+    <div class="lbl lead" style="left:564px">Leaders</div>
+  </section>
+
+  <!-- beat 3: change vs 2025, leaders -->
+  <section class="beat" id="b3">
+    <div class="kick">Compared to 2025</div>
+    <div class="h"><span class="lead">Leaders</span> added +1% more growth and cut costs by 3.5%</div>
+    <div class="card" id="c3a" style="left:90px"><div class="cap">Growth vs. 2025</div><div class="big lead">+1%</div></div>
+    <div class="card" id="c3b" style="left:560px"><div class="cap">Costs vs. 2025</div><div class="big lead">−3.5%</div></div>
+  </section>
+
+  <!-- beat 4: laggards flat -->
+  <section class="beat" id="b4">
+    <div class="kick">Compared to 2025 · growth</div>
+    <div class="h"><span class="lag">Laggard</span> growth remained flat while <span class="lead">Leaders</span> pulled ahead</div>
+    <div class="axis"></div>
+    <div class="bar lead" id="b4l" style="left:300px;top:860px;height:0"></div>
+    <div class="bar lag" id="b4g" style="left:580px;top:860px;height:0"></div>
+    <div class="val lead" id="b4lv" style="left:284px;top:700px">+1%</div>
+    <div class="val lag" id="b4gv" style="left:564px;top:790px;font-size:56px;white-space:nowrap">0% (flat)</div>
+    <div class="lbl lead" style="left:284px">Leaders</div>
+    <div class="lbl lag" style="left:564px">Laggards</div>
+  </section>
+
+  <div class="foot"><div>Figures from the 2026 Commercial Leader Study brief</div><div class="wm">Deloitte<span>.</span></div></div>
+</div>
+
+<script>
+// Four beats of 4s each, then a hold on the last one. Times in ms.
+const TOTAL = 17000;
+const P = (t, a, b) => { const x = Math.min(1, Math.max(0, (t - a) / (b - a))); return 1 - Math.pow(1 - x, 3); };
+const $ = (id) => document.getElementById(id);
+
+function setT(t) {
+  const beats = ['b1', 'b2', 'b3', 'b4'];
+  beats.forEach((id, i) => {
+    const start = i * 4000;
+    const lt = t - start;
+    const vis = P(lt, 0, 300) * (1 - P(lt, 3700, 4000));
+    $(id).style.opacity = (i === 3 ? P(lt, 0, 300) : vis);
+  });
+
+  // beat 1: market 1x vs leaders 2x (1x = 200px, 2x = 400px)
+  const b1 = t;
+  $('b1m').style.height = (200 * P(b1, 600, 1400)) + 'px';
+  $('b1m').style.top = (860 - 200 * P(b1, 600, 1400)) + 'px';
+  $('b1l').style.height = (400 * P(b1, 900, 1900)) + 'px';
+  $('b1l').style.top = (860 - 400 * P(b1, 900, 1900)) + 'px';
+  $('b1mv').style.opacity = P(b1, 1500, 1900);
+  $('b1mv').style.top = (860 - 200 * P(b1, 600, 1400) - 120) + 'px';
+  $('b1lv').style.opacity = P(b1, 1900, 2300);
+  $('b1lv').style.top = (860 - 400 * P(b1, 900, 1900) - 120) + 'px';
+
+  // beat 2: baseline 100% (360px) then leaders shrink from 100% to 35% (126px)
+  const b2 = t - 4000;
+  const base = 360 * P(b2, 600, 1200);
+  const lead = 360 - 234 * P(b2, 2000, 3000);
+  $('b2b').style.height = base + 'px'; $('b2b').style.top = (860 - base) + 'px';
+  $('b2l').style.height = (360 * P(b2, 1200, 1700)) + 'px';
+  $('b2l').style.top = (860 - 360 * P(b2, 1200, 1700)) + 'px';
+  if (P(b2, 2000, 3000) > 0) { $('b2l').style.height = lead + 'px'; $('b2l').style.top = (860 - lead) + 'px'; }
+  $('b2bv').style.opacity = P(b2, 1200, 1500);
+  $('b2bv').style.top = (860 - base - 120) + 'px';
+  $('b2lv').style.opacity = P(b2, 3000, 3400);
+  $('b2lv').style.top = (860 - lead - 120) + 'px';
+
+  // beat 3: two cards
+  const b3 = t - 8000;
+  const a = P(b3, 400, 1000), c = P(b3, 1200, 1800);
+  $('c3a').style.opacity = a; $('c3a').style.transform = `translateY(${(1 - a) * 24}px)`;
+  $('c3b').style.opacity = c; $('c3b').style.transform = `translateY(${(1 - c) * 24}px)`;
+
+  // beat 4: leaders +1% (40px), laggards flat (0)
+  const b4 = t - 12000;
+  const lh = 40 * P(b4, 600, 1400);
+  $('b4l').style.height = lh + 'px'; $('b4l').style.top = (860 - lh) + 'px';
+  $('b4lv').style.opacity = P(b4, 1500, 1900);
+  $('b4lv').style.top = (860 - lh - 120) + 'px';
+  $('b4gv').style.opacity = P(b4, 1500, 1900);
+}
+
+setT(0);
+window.setT = setT;
+window.DURATION = TOTAL;
+if (!window.__RENDER__) {
+  const t0 = performance.now();
+  (function loop(now) { setT((now - t0) % TOTAL); requestAnimationFrame(loop); })(t0);
+}
+</script>
+</body>
+</html>
